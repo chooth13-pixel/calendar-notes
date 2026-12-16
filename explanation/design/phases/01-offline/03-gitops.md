@@ -20,7 +20,7 @@ See also: [Design overview](../../overview.md)
 
 ## Design
 
-- **Running it:** a local Kubernetes cluster, with the app delivered the GitOps way (see [CI/CD workflow](../../workflows/01-ci-cd.md)). The infrastructure it runs on is built by `calendar-notes-infra` (see [Infra design](04-infra.md)). Which repo owns what is in [How the repos fit together: Who owns what](../../../architecture.md#who-owns-what).
+- **Running it:** a local Kubernetes cluster, with the app delivered the GitOps way (see [CI/CD workflow](../../workflows/01-ci-cd.md)). The infrastructure it runs on is built by `calendar-notes-infra` (see [Infra design](04-infra.md)). Which repo owns what is in [Repo reference: Who owns what](../../../../reference/repos.md#who-owns-what).
 - **What runs:** the cluster runs the web app. Beside it, `calendar-notes-platform`'s own pipeline installs the observability stack (see [Observability design](05-observability.md)) and the https proxy (see "Proxy" below).
 - **Pinned versions:** the desired state pins the web version. That means it names one exact version, together with its image's fingerprint in the image registry. The cluster then runs exactly the build that passed the pipeline, even if a version name were ever reused, and the version stays readable. `calendar-notes-gitops`'s pipeline refuses a web version pinned without its fingerprint.
 - **Runtime:** see [Desktop offline (phase 1): Runtime](01-offline.md#runtime).

@@ -79,11 +79,11 @@ See [Versioning](../../workflows/02-versioning.md)
 
 ### Repos
 
-Phase 1 has four code repos and a docs repo, `calendar-notes-docs`, which holds only docs. What each repo does is listed in [How the repos fit together: The repos](../../../architecture.md#the-repos).
+Phase 1 has four code repos and a docs repo, `calendar-notes-docs`, which holds only docs. What each repo does is listed in [Repo reference: The repos](../../../../reference/repos.md#the-repos).
 
 **Dependencies.** How the repos depend on each other, layered by what runs on what, is shown in [How the repos fit together: How they depend on each other](../../../architecture.md#how-they-depend-on-each-other).
 
-**Who owns what.** Which repo owns each part of the infrastructure and what runs on it, and how each part changes, is in [How the repos fit together: Who owns what](../../../architecture.md#who-owns-what).
+**Who owns what.** Which repo owns each part of the infrastructure and what runs on it, and how each part changes, is in [Repo reference: Who owns what](../../../../reference/repos.md#who-owns-what).
 
 ### Runtime
 
