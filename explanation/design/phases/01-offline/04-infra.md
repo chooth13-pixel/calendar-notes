@@ -13,7 +13,7 @@ The infrastructure the web app runs on, built as code in `calendar-notes-infra`.
 ## Contents
 
 - [Design](#design)
-  - [Trade-offs](#trade-offs)
+  - [Major trade-offs](#major-trade-offs)
 - [Deferred](#deferred)
 
 See also: [Design overview](../../overview.md)
@@ -26,13 +26,13 @@ See also: [Design overview](../../overview.md)
 - **Terraform's state:** its record of what it built. It stays on the local machine, outside the repos, readable only by its owner, because it holds the pipelines' key and the admin login.
 - **Applying it:** each change is checked by `calendar-notes-infra`'s own pipeline on a test branch, which shows what would change, and reaches main only when that run passes. The apply itself is done by hand, like promotion. See [CI/CD workflow](../../workflows/01-ci-cd.md).
 
-### Trade-offs
+### Major trade-offs
 
-| Trade-off                                                                                                                                                                           | Costs                                                                                                                                                                                                                    |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Terraform vs setup by hand:** The setup is written down as code, reviewed like any change, and a rebuild repeats it exactly.                                                      | Another tool and its providers to pin and keep up to date, a state file that holds secrets, and community-made providers for a local cluster, which are less polished than the cloud ones.                               |
-| **Its own repo vs inside `calendar-notes-gitops`:** A clear line between the infrastructure and the desired state the sync agent follows.                                           | One more repo to keep, document and publish.                                                                                                                                                                             |
-| **Terraform vs OpenTofu:** Terraform is by far the most common at work.                                                                                                             | Its license is source-available, not open source. OpenTofu, its open-source fork, uses the same language, so the skills carry over.                                                                                      |
+Each links to its decision record, which gives the reasons and what it costs.
+
+- **Terraform vs setup by hand:** Terraform. See [0004 Cluster setup as Terraform code](../../../decisions/0004-terraform-cluster-setup.md).
+- **Its own repo vs inside `calendar-notes-gitops`:** Its own repo. See [0004 Cluster setup as Terraform code](../../../decisions/0004-terraform-cluster-setup.md).
+- **Terraform vs OpenTofu:** Terraform. See [0004 Cluster setup as Terraform code](../../../decisions/0004-terraform-cluster-setup.md).
 
 ## Deferred
 

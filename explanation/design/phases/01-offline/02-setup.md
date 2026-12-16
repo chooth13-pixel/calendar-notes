@@ -13,7 +13,7 @@ What gets set up before any feature work. This is step 2 of phase 1's build orde
 
 - [Design](#design)
   - [Setup phase](#setup-phase)
-  - [Trade-offs](#trade-offs)
+  - [Minor trade-offs](#minor-trade-offs)
 - [Deferred](#deferred)
 
 See also: [Design overview](../../overview.md)
@@ -37,7 +37,7 @@ See also: [Design overview](../../overview.md)
   - A rollback works.
 - **Why first:** every pipeline exists before any real code does. Later steps only fill in the skeleton.
 
-### Trade-offs
+### Minor trade-offs
 
 | Trade-off                                                                                | Costs                                          |
 | ---------------------------------------------------------------------------------------- | ---------------------------------------------- |

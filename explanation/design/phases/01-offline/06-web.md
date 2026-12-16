@@ -16,7 +16,8 @@ The React app for viewing and editing events. It is offline-first: once loaded, 
 - [Design](#design)
   - [Front end](#front-end)
   - [Testing](#testing)
-  - [Trade-offs](#trade-offs)
+  - [Major trade-offs](#major-trade-offs)
+  - [Minor trade-offs](#minor-trade-offs)
 - [Deferred](#deferred)
 
 See also: [Design overview](../../overview.md)
@@ -61,13 +62,18 @@ The main screen pieces are:
 - **Script tests:** tests for the repo's pipeline script. See [CI/CD workflow](../../workflows/01-ci-cd.md).
 - **Where tests run:** only in the pipelines, never before a commit. See [CI/CD workflow](../../workflows/01-ci-cd.md).
 
-### Trade-offs
+### Major trade-offs
+
+Each links to its decision record, which gives the reasons and what it costs.
+
+- **Browser storage vs a server:** Browser storage. See [0001 Browser storage, no server](../../../decisions/0001-browser-storage.md).
+- **Calendar days vs moments in time:** Calendar days. See [0002 Events on calendar days](../../../decisions/0002-calendar-days.md).
+
+### Minor trade-offs
 
 | Trade-off                                                                                                                                                                                                    | Costs                                                                                                            |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
-| **Browser storage vs a server:** Simple and fast, and it works with no network.                                                                                                                              | Events live in one browser only, so export is the backup. Export is manual, so someone has to remember to do it. |
 | **Import replaces vs merges:** Simple and predictable.                                                                                                                                                       | Anything not in the file is lost, so export first, by hand, if unsure.                                           |
-| **Calendar days vs moments in time:** An event belongs to a day, so it can never slip to the day before or after.                                                                                            | An event can't have a start time, and adding one later means a schema change.                                    |
 | **End-to-end tests as user scenarios vs checking each screen:** Each test stays tied to what a user does and gets, so a restyle or a reworded heading doesn't break it, and the slow browser tests stay few. | A wrong detail on screen, such as a badly formatted date, is caught only if a unit or component test checks it.  |
 | **Upgrading browser data on load:** Existing events keep working after an upgrade, with no step by hand, and imported files get the same upgrade. | Only compatible schema changes are safe to roll back across (see [Event data: Schema changes](../../schemas/event.md#schema-changes)); a breaking one is one-way. |
 | **Seeded data vs empty storage:** Sample events make the views easy to see and test.                                                                                                                                                                                                                                                                                                                                                                                                                                               | The seed set has to be kept in step with the event schema.                                                                                                                                                                                                                                                                                               |

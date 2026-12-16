@@ -13,7 +13,8 @@ How an event is stored: its fields, and the rules that keep stored events readab
 
 - [Design](#design)
   - [Schema changes](#schema-changes)
-  - [Trade-offs](#trade-offs)
+  - [Major trade-offs](#major-trade-offs)
+  - [Minor trade-offs](#minor-trade-offs)
 - [Deferred](#deferred)
 
 See also: [Design overview](../overview.md)
@@ -51,13 +52,18 @@ A compatible schema change is marked by a minor version. It is both backward com
 - **Risky for older apps:** a change that an older app could get wrong if it edited the data (for example, repeating events) is a breaking change, not a compatible one.
 - **Not compatible:** changing what an existing field means, the contract step of a rename, a change that is risky for older apps, and a change in how storage is laid out. These are breaking changes, marked by a major version, and they are one-way: once one is promoted, no rollback goes back past it. See [Versioning: Rollback](../workflows/02-versioning.md#rollback).
 
-### Trade-offs
+### Major trade-offs
+
+Each links to its decision record, which gives the reasons and what it costs.
+
+- **Compatible schema changes vs judging each rollback by hand:** Compatible changes. See [0003 Compatible event schema changes](../../decisions/0003-compatible-schema-changes.md).
+- **Optional new fields vs required fields with defaults filled in on read:** Optional new fields. See [0003 Compatible event schema changes](../../decisions/0003-compatible-schema-changes.md).
+
+### Minor trade-offs
 
 | Trade-off                                                                                                                                                                                                                           | Costs                                                                                                                                                                                                                                                                                                                                  |
 | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Holiday as a field on each event vs a separate holiday list:** One schema and one store, and a holiday is added, edited and exported like any other event.                                                                        | Holidays are entered one by one, by hand, with no ready-made list of public holidays.                                                                                                                                                                                                                                                  |
-| **Compatible schema changes vs judging each rollback by hand:** A rollback across a schema change keeps the events readable and editable with no step by hand: an older app reads and edits newer data from the same major version. | Changes may only add, and every new field is optional, so each place that uses one has to handle it missing. A rename takes two releases, and a change that is risky for older apps becomes a one-way major release. An older app can only show the fields it knows, so after a rollback some details are hidden until a roll forward. |
-| **Optional new fields vs required fields with defaults filled in on read:** No list of defaults to keep, and nothing between storage and the screens.                                                                               | Each screen that uses a newer field has to handle it missing. Switching later is a code change only, as reading never changes what is stored.                                                                                                                                                                                          |
 
 ## Deferred
 

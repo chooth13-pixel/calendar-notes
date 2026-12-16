@@ -22,7 +22,8 @@ The version numbers the project uses, how each one moves, and what they mean for
   - [Storage version](#storage-version)
   - [Rollback](#rollback)
   - [Example](#example)
-  - [Trade-offs](#trade-offs)
+  - [Major trade-offs](#major-trade-offs)
+  - [Minor trade-offs](#minor-trade-offs)
 - [Deferred](#deferred)
 
 See also: [Design overview](../overview.md)
@@ -109,16 +110,21 @@ See also: [Design overview](../overview.md)
 | A new optional field      | 1.1.0          | 1.1.0 | 1.1    | 1       | Safe to 1.0.x       |
 | A breaking change         | 2.0.0          | 2.0.0 | 2.0    | 2       | Refused below 2.0.0 |
 
-### Trade-offs
+### Major trade-offs
+
+Each links to its decision record, which gives the reasons and what it costs.
+
+- **Semver with automatic patch bumps:** Automatic patch bumps. See [0015 Semver with automatic patch bumps](../../decisions/0015-semver-automatic-patch.md).
+- **One-way major releases vs rollback judged by hand:** One-way. See [0016 One-way major releases](../../decisions/0016-one-way-major-releases.md).
+
+### Minor trade-offs
 
 | Trade-off                                                                                                                                                                                                                     | Costs                                                                                                                                                                                                        |
 | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Semver with automatic patch bumps:** Versions still signal schema changes, without picking a number on every build.                                                                                                         | Someone has to remember to raise the minor or major number by hand when the stored event schema changes, and a wrong bump makes a rollback look safe when it isn't.                                          |
 | **Freeing a failed version vs keeping it used up:** The version numbers on main stay in an unbroken row, with no gaps from runs that never got there.                                                                         | One version number can name different builds over time, a failed one and then the one that passed. Before a version reaches main, its name alone doesn't prove which build ran; the pinned fingerprint does. |
 | **Schema version from the app's version vs its own running number:** A stored or exported schema version names the release that brought it, with nothing extra to keep in step.                                               | The schema version moves only by the web app's version rule, so a minor bump for any other reason would move it too.                                                                                         |
 | **Storage version as the major vs the full schema version:** An older app from the same major still opens newer data, and the browser itself enforces the line that rollbacks can't cross.                                    | Storage doesn't say which minor last touched it, so an older app relies on reading only the fields it knows.                                                                                                 |
 | **Release set version equal to the web version vs a number of its own:** A release set's number names the web version it runs, so the line that rollbacks can't cross shows in it too.                                        | An app config change needs a "+config." count, which version tools don't order, so the newest set comes from when it was recorded. And once a second app arrives, one version can't name both.               |
-| **One-way major releases vs rollback judged by hand:** A rollback can never land on an app that can't read the data, nobody has to judge it under pressure, and the registry stops keeping images that can no longer be used. | A fault in a major release, even one unrelated to the data, can only be fixed forward with a new release, and the removed images can't be brought back.                                                      |
 
 ## Deferred
 

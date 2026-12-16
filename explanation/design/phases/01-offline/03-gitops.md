@@ -13,7 +13,7 @@ How the web app runs in the cluster, as described by `calendar-notes-gitops`, an
 ## Contents
 
 - [Design](#design)
-  - [Trade-offs](#trade-offs)
+  - [Major trade-offs](#major-trade-offs)
 - [Deferred](#deferred)
 
 See also: [Design overview](../../overview.md)
@@ -34,16 +34,16 @@ See also: [Design overview](../../overview.md)
 - **Certificate:** one self-signed certificate covers the local machine's address and the pipelines' test address. It is trusted by hand on the local machine and in the test browser. It is stored in the cluster as a secret made by hand, and made again after a cluster rebuild. It is renewed by hand: make a new one, trust it again and replace the secret. Its private key never goes into a repo (see [Infra design](04-infra.md)).
 - **Moving to https:** the move changes the real app's address from `http://localhost:8080` to `https://localhost:8080`. Browser data is tied to the full address, so the move hides the events saved under the old one. They are exported before the move and imported after it.
 
-### Trade-offs
+### Major trade-offs
 
-| Trade-off                                                                                                                                                                                                                                                                                                                                                   | Costs                                                                                                                                                   |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Version and fingerprint vs version only:** A version name can be moved to another build, and a node keeps running its saved copy of that name, so the fingerprint is what ties the desired state to one build.                                                                                                                                            | A long fingerprint in the desired state, written by the web pipeline, which has to ask the image registry for it on every new version.                  |
-| **https on both stacks vs the test stack only:** The test stack is served the same way as the real one, so the tests check what real use gets.                                                                                                                                                                                                              | The real app's address changes once, so its events are moved by export and import.                                                                      |
-| **A proxy in the cluster vs https in each web server:** One place holds the certificate and the https setup for every stack and any later service, and the web image stays the same for every address.                                                                                                                                                      | One more shared part, so a broken platform run can take the app offline until it is fixed forward.                                                      |
-| **Gateway API vs Ingress:** Gateway API is Kubernetes' current routing standard. It keeps the shared gateway and each stack's route apart, and the routes work with any proxy that supports it.                                                                                                                                                             | Its definitions have to be installed and kept in step with Traefik's version, and it has fewer examples than Ingress, which is frozen but still common. |
-| **Self-signed certificate trusted by hand vs a local authority with automatic certificates:** A leaked key can fake only the names in the certificate, never another site, and no certificate service runs in the cluster. A local authority, such as mkcert with cert-manager, is the more common local practice.                                          | Making, trusting and storing the certificate by hand, at each renewal and after each cluster rebuild.                                                   |
-| **Test stack in the same cluster:** It runs in its own namespace inside the same local cluster, built from the same description as the real stack, so what gets tested is configured the same way as what gets deployed. The one exception is the observability stack, which runs only in the real stack (see [Observability design](05-observability.md)). | The tests depend on the cluster being up.                                                                                                               |
+Each links to its decision record, which gives the reasons and what it costs.
+
+- **Version and fingerprint vs version only:** Version and fingerprint. See [0005 Apps pinned by version and fingerprint](../../../decisions/0005-version-and-fingerprint.md).
+- **https on both stacks vs the test stack only:** Both stacks. See [0006 https through a proxy in the cluster](../../../decisions/0006-https-through-a-proxy.md).
+- **A proxy in the cluster vs https in each web server:** A proxy in the cluster. See [0006 https through a proxy in the cluster](../../../decisions/0006-https-through-a-proxy.md).
+- **Gateway API vs Ingress:** Gateway API. See [0006 https through a proxy in the cluster](../../../decisions/0006-https-through-a-proxy.md).
+- **Self-signed certificate trusted by hand vs a local authority with automatic certificates:** A self-signed certificate. See [0007 Self-signed certificate trusted by hand](../../../decisions/0007-self-signed-certificate.md).
+- **Test stack in the same cluster:** Its own namespace in the same cluster. See [0008 Test stack in the same cluster](../../../decisions/0008-test-stack-same-cluster.md).
 
 ## Deferred
 
