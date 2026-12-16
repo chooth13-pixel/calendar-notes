@@ -1,20 +1,73 @@
-# Calendar Notes docs
+# Calendar Notes
 
-The docs for Calendar Notes, a calendar web app that keeps its events in the browser and works offline. They are sorted by what a reader needs, following the [Diátaxis](https://diataxis.fr/) framework.
+Calendar Notes is a calendar web app that keeps its events in the browser and works offline. It is small on purpose: the point of the project is how it is built, tested and shipped, from four code repos through pipelines, a test stack and a GitOps sync agent, the way a production system would be.
 
-## How-to guides
+## Highlights
+
+- **Four repos, one job each:** the app, the cluster's desired state, the cluster itself, and the shared services in it.
+- **Every change through a test branch:** `main` moves forward only when its pipeline passes, and each app version is tested end to end in a throwaway test stack before it can go live.
+- **Going live is a deliberate step:** promoting a release set moves a signed tag on GitHub, and the sync agent in the cluster accepts nothing without that signature.
+- **The whole stack on one machine:** a Kubernetes cluster set up as Terraform code, https through a proxy, and metrics, logs, dashboards and image scans.
+- **Built with an AI coding assistant:** planned, written and reviewed step by step with one.
+
+## The repos
+
+- [`calendar-notes-web`](https://github.com/chooth13-pixel/calendar-notes-web): the app itself, a React app served by nginx, with events kept in browser storage.
+- [`calendar-notes-gitops`](https://github.com/chooth13-pixel/calendar-notes-gitops): how the app runs, with the exact version to run and the release sets that passed testing.
+- [`calendar-notes-infra`](https://github.com/chooth13-pixel/calendar-notes-infra): what the app runs on, as Terraform code: a local Kubernetes cluster and the sync agent that keeps it in step with `calendar-notes-gitops`.
+- [`calendar-notes-platform`](https://github.com/chooth13-pixel/calendar-notes-platform): shared services in the cluster, the https proxy and the observability stack.
+
+## How a change ships
+
+```mermaid
+flowchart TD
+    dev(["Code on dev"])
+    test["Merged into a test branch"]
+    webrun["Web pipeline<br/>checks, tests and image build"]
+    gitopsrun["gitops run<br/>end-to-end tests in a throwaway test stack"]
+    set["Release set<br/>main moves forward"]
+    promote["Promotion by hand<br/>signed live tag on GitHub"]
+    live(["Sync agent updates the live app"])
+
+    dev --> test --> webrun --> gitopsrun --> set --> promote --> live
+```
+
+Each step, and what happens when one fails, is in [How the repos fit together](explanation/architecture.md#how-a-change-reaches-the-live-app).
+
+## Built with
+
+**App:** ![React](https://img.shields.io/badge/React-555?logo=react&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-555?logo=typescript&logoColor=white) ![Vite](https://img.shields.io/badge/Vite-555?logo=vite&logoColor=white) ![Vitest](https://img.shields.io/badge/Vitest-555?logo=vitest&logoColor=white) ![Playwright](https://img.shields.io/badge/Playwright-555) ![nginx](https://img.shields.io/badge/nginx-555?logo=nginx&logoColor=white)
+
+**Cluster:** ![Kubernetes](https://img.shields.io/badge/Kubernetes-555?logo=kubernetes&logoColor=white) ![kind](https://img.shields.io/badge/kind-555) ![Flux](https://img.shields.io/badge/Flux-555?logo=flux&logoColor=white) ![Terraform](https://img.shields.io/badge/Terraform-555?logo=terraform&logoColor=white) ![Helm](https://img.shields.io/badge/Helm-555?logo=helm&logoColor=white) ![Traefik](https://img.shields.io/badge/Traefik-555?logo=traefikproxy&logoColor=white)
+
+**Observability:** ![Prometheus](https://img.shields.io/badge/Prometheus-555?logo=prometheus&logoColor=white) ![Grafana](https://img.shields.io/badge/Grafana-555?logo=grafana&logoColor=white) ![Loki](https://img.shields.io/badge/Loki-555) ![Fluent Bit](https://img.shields.io/badge/Fluent_Bit-555?logo=fluentbit&logoColor=white) ![Trivy](https://img.shields.io/badge/Trivy-555?logo=trivy&logoColor=white)
+
+**Tooling:** ![Docker](https://img.shields.io/badge/Docker-555?logo=docker&logoColor=white) ![Git](https://img.shields.io/badge/Git-555?logo=git&logoColor=white) ![GitHub](https://img.shields.io/badge/GitHub-555?logo=github&logoColor=white)
+
+## Where to start
+
+- [How the repos fit together](explanation/architecture.md): how the repos depend on each other, and how a change reaches the live app, as built.
+- The repo READMEs, linked above: each repo's own setup and workings.
+- [Design overview](explanation/design/overview.md): the design as planned before the build, kept as a record of the plan to compare with what was built.
+- [Decision records](explanation/decisions/README.md): the big decisions, the options weighed and what each costs.
+
+## Browse the docs
+
+The docs are sorted by what a reader needs, following the [Diátaxis](https://diataxis.fr/) framework.
+
+### How-to guides
 
 Steps to reach one goal.
 
 - [How to work on several changes at once](how-to/several-changes.md)
 
-## Reference
+### Reference
 
 Facts to look up.
 
 - [Repo reference](reference/repos.md): what each repo does, who owns what, and what runs in the cluster.
 
-## Explanation
+### Explanation
 
 The why behind how it is built.
 
