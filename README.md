@@ -73,6 +73,7 @@ The why behind how it is built.
 
 - [How the repos fit together](explanation/architecture.md): how the repos depend on each other, and how a change reaches the live app.
 - [Lessons from phase 1](explanation/lessons/01-offline.md): what surprised us while building phase 1, and what we learned.
+- [How AI was used](explanation/ai-workflow.md): the decisions, review and guardrails that stayed human, and how the AI assistant was set up around them.
 - [Design overview](explanation/design/overview.md): the design for phase 1, as planned before the build.
   - [Desktop offline (phase 1)](explanation/design/phases/01-offline/01-offline.md)
   - [Setup](explanation/design/phases/01-offline/02-setup.md)
