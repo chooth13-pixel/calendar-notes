@@ -40,7 +40,7 @@ Reviewing the assistant's work, not just accepting it, caught things the tests c
 
 These checks don't depend on trusting the assistant:
 
-- **Tests and pipelines.** Every change runs type checks, linting, unit tests, a security scan, an image scan and end-to-end tests in a throwaway test stack before `main` moves.
+- **Tests and pipelines.** Every change runs type checks, linting, unit tests, a secret scan, a security scan, an image scan and end-to-end tests in a throwaway test stack before `main` moves.
 - **My own code review.** After the assistant changes code or scripts, I run a code review on the uncommitted changes myself; once it completes, the assistant picks up its findings at once and fixes them. The assistant doesn't start this review of its own work.
 - **I make the commits.** The assistant edits files and proposes each commit message; it never commits, pushes or touches `main`.
 - **A rules file the assistant follows.** Described [below](#a-rules-file).
