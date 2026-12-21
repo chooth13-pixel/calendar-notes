@@ -104,3 +104,7 @@ The why behind how it is built.
   - [0014 Manual promotion](explanation/decisions/0014-manual-promotion.md)
   - [0015 Semver with automatic patch bumps](explanation/decisions/0015-semver-automatic-patch.md)
   - [0016 One-way major releases](explanation/decisions/0016-one-way-major-releases.md)
+
+## License
+
+MIT, see [LICENSE](LICENSE).
