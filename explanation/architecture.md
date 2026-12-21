@@ -49,7 +49,12 @@ flowchart TD
 Each pipeline's stages are shown in detail in its README: [`calendar-notes-web`: Pipeline](https://github.com/chooth13-pixel/calendar-notes-web#pipeline) and [`calendar-notes-gitops`: Pipeline](https://github.com/chooth13-pixel/calendar-notes-gitops#pipeline).
 
 1. **Web pipeline.** A change to the app runs quick checks, unit tests and security scans, then builds a versioned app image and a matching test image, and pushes both to the local image registry.
-2. **Integration run.** The new version goes to `calendar-notes-gitops` as a test version. Its pipeline brings up a throwaway test stack, runs the app's end-to-end tests there, then checks the web app's load-time budget in a fresh stack, wiping each stack after use. A pass records a release set, the versions that passed together, and only then does web's `main` move forward. A failure keeps both test branches, leaves both `main` branches where they were, and frees the version number.
+2. **Integration run.** The new version goes to `calendar-notes-gitops` as a test version. Its pipeline brings up a throwaway test stack, runs the app's end-to-end tests there, then checks the web app's load-time budget in a fresh stack, wiping each stack after use. A pass records a release set, the versions that passed together, and only then does web's `main` move forward. A failure:
+
+   - keeps web's test branch
+   - deletes gitops's
+   - leaves both `main` branches where they were
+   - frees the version number
 3. **Promotion.** Promoting a release set is a deliberate step done by hand: it moves a signed `live` tag in `calendar-notes-gitops` on GitHub. This is the "approve to deploy" gate.
 4. **Delivery.** The sync agent in the cluster accepts the tag only when it carries the trusted signature, then makes the live app match it. Nothing else changes the live app.
 5. **Rollback.** Promoting the set that was live before brings back its version, through the same path.

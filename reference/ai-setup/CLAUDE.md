@@ -71,7 +71,15 @@ Don't add fact or reason comments to code unless I ask.
 
 Code should describe itself: names and types say what the code does, and comments only say why, giving a reason the code can't show. Each such comment starts with "Reason: ". A function or script still gets its documentation for callers: what it does and how to call it, such as its "Use it as" line. Leave out other comments that repeat the code.
 
+Keep docs, comments and test names consistent with the code. When a change touches code, update in the same task every README, doc, comment and test name that describes it, including the same fact in the other repos and in the design docs.
+
+Before adding a fact to a README, doc, comment or the design docs, search for where it's already written. If it is, point to that place instead of writing it again, or move it to the one place that should own it.
+
 Write each paragraph of a code comment as one line, however long. Never wrap it across lines. A separate point, such as a function's "Use it as" line, goes on its own line.
+
+## Lists
+
+In the repos' docs, the design docs and code comments, write a sentence that lists four or more items, or paired items (such as a setting and the git config key it comes from), as a lead-in ending with a colon, then one item per line: `- item` in Markdown, and `# - item`, `// - item` or ` * - item` in comments. Each item keeps its words and stays one line. Keep inline: lists of two or three, examples after "such as" or in brackets, verbs that share one object, and lists in table cells.
 
 ## Suggestions
 

@@ -9,7 +9,7 @@ description: Rename a term across the design docs, and optionally the project re
 
 Replace an old term with a new one, keeping what each sentence means. The user gives the old and new terms. If either is missing, ask for it.
 
-**Scope:** the design docs by default. If the user names the repos, for example "repos too", "--scope repos" or "everywhere", also cover the project repos (`web`, `gitops`, `infra`): their docs, such as `README.md` and `TESTS.md`, and the comments in their code and scripts. If only the repos are named, cover only the repos.
+**Scope:** the design docs by default. If the user names the repos, for example "repos too", "--scope repos" or "everywhere", also cover the project repos (`web`, `gitops`, `infra`, `platform`): their docs, such as `README.md` and `TESTS.md`, and the comments in their code and scripts. If only the repos are named, cover only the repos.
 
 ## Steps
 

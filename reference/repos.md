@@ -19,7 +19,13 @@ Calendar Notes is built across five repos: four code repos, each with one job, a
 
 ## Who owns what
 
-`calendar-notes-infra` builds and connects the infrastructure. `calendar-notes-gitops` says which app runs on it, and the sync agent applies that app. `calendar-notes-platform` says which shared services run, and its own pipeline installs them. The design behind it is in [Infra design](../explanation/design/phases/01-offline/04-infra.md) and [GitOps design](../explanation/design/phases/01-offline/03-gitops.md).
+These repos own the infrastructure and what runs on it:
+
+- `calendar-notes-infra` builds and connects the infrastructure
+- `calendar-notes-gitops` says which app runs on it, and the sync agent applies that app
+- `calendar-notes-platform` says which shared services run, and its own pipeline installs them
+
+The design behind it is in [Infra design](../explanation/design/phases/01-offline/04-infra.md) and [GitOps design](../explanation/design/phases/01-offline/03-gitops.md).
 
 | Area                                                       | Owner                                                                       | How it changes                                                                                                   |
 | ---------------------------------------------------------- | --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
@@ -42,5 +48,9 @@ Where they meet: `calendar-notes-infra` points the sync agent at `calendar-notes
 ## Where things sit in the cluster
 
 - **https:** both the live app and the test stack are served over https through the proxy from `calendar-notes-platform`, with a self-signed certificate that is trusted by hand.
-- **Observability:** metrics, logs from every part, dashboards, and image scan findings for the running images, all from `calendar-notes-platform`.
+- **Observability:** all from `calendar-notes-platform`:
+  - metrics
+  - logs from every part
+  - dashboards
+  - image scan findings for the running images
 - **Data:** the app has no server-side database. Events live in each browser's storage, with export and import to a file as the backup.

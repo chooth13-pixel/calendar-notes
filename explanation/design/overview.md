@@ -88,5 +88,10 @@ Each doc ends with a Deferred list: questions left open on purpose, each with th
 Each later phase builds on the one before it, and starts only once that phase is done.
 
 - **Phase 2: Backend.** An API and a database behind the web app, so events can be shared across browsers and devices. Events made in the browser sync to the server. Release sets then record the database, API and web versions that passed together, and traces follow each request across them.
-- **Phase 3: Going online.** The app moves from the local cluster to an online one, so it can be reached safely from anywhere. This brings sign-in, real secrets management, alerts when the health check fails, and scheduled pipeline runs and scans.
+- **Phase 3: Going online.** The app moves from the local cluster to an online one, so it can be reached safely from anywhere. This brings:
+
+  - sign-in
+  - real secrets management
+  - alerts when the health check fails
+  - scheduled pipeline runs and scans
 - **Phase 4: Mobile.** Phone support for the web app: month and day views sized for a phone, and an app that can be installed and opened with no network.

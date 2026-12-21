@@ -72,7 +72,12 @@ See also: [Design overview](../overview.md)
 
 ### Release set versions
 
-- A release set records only the app: the web version and the app's config. A change to the infrastructure, the platform, the pipeline or the rest of `calendar-notes-gitops` makes none (see [CI/CD workflow](01-ci-cd.md)).
+- A release set records only the app: the web version and the app's config. A change to any of these makes none (see [CI/CD workflow](01-ci-cd.md)):
+
+  - the infrastructure
+  - the platform
+  - the pipeline
+  - the rest of `calendar-notes-gitops`
 - Its version is the web version it holds. An app config change with the same web version adds a "+config." count, such as 1.0.3+config.2. Semver treats that count as a build label, not part of the version, and it says why the set exists. Release sets are ordered by when they were recorded.
 - `calendar-notes-gitops` has no version of its own.
 

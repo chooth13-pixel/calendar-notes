@@ -6,7 +6,13 @@ How an event is stored: its fields, and the rules that keep stored events readab
 
 ## At a glance
 
-- An event has an id, a title, a date (a calendar day with no time zone), optional notes and color, a holiday mark, and created and last-changed times.
+- An event has:
+  - an id
+  - a title
+  - a date (a calendar day with no time zone)
+  - optional notes and color
+  - a holiday mark
+  - created and last-changed times
 - Within a major version, schema changes only add optional fields, so a rollback stays safe; a breaking change raises the major and is one-way.
 
 ## Contents
@@ -50,7 +56,13 @@ A compatible schema change is marked by a minor version. It is both backward com
 - **Only add, never redefine:** a new field is optional, and "missing" means what an older app already does (for example, no start time means an all-day event). A field never gets a new meaning or type.
 - **Expand, then contract:** a rename or type change first adds the new field and keeps the old one in step (expand). A later release drops the old field (contract).
 - **Risky for older apps:** a change that an older app could get wrong if it edited the data (for example, repeating events) is a breaking change, not a compatible one.
-- **Not compatible:** changing what an existing field means, the contract step of a rename, a change that is risky for older apps, and a change in how storage is laid out. These are breaking changes, marked by a major version, and they are one-way: once one is promoted, no rollback goes back past it. See [Versioning: Rollback](../workflows/02-versioning.md#rollback).
+- **Not compatible:**
+  - changing what an existing field means
+  - the contract step of a rename
+  - a change that is risky for older apps
+  - a change in how storage is laid out
+
+  These are breaking changes, marked by a major version, and they are one-way: once one is promoted, no rollback goes back past it. See [Versioning: Rollback](../workflows/02-versioning.md#rollback).
 
 ### Major trade-offs
 

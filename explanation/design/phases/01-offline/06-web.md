@@ -24,7 +24,11 @@ See also: [Design overview](../../overview.md)
 
 ## Design
 
-- **Front end:** React, Vite and TypeScript, with date-fns for date calculations, TanStack Query for loading and refreshing events, React Router for the screens' addresses, and Tailwind CSS for styling.
+- **Front end:** React, Vite and TypeScript, with:
+  - date-fns for date calculations
+  - TanStack Query for loading and refreshing events
+  - React Router for the screens' addresses
+  - Tailwind CSS for styling
 - **Serving:** nginx serves the app from the cluster. After it loads, it works with no network.
 - **Data layer:** reads and writes events in browser storage. There is no server-side API.
 - **Persistent storage:** on first use, the app asks the browser to make its storage persistent, so the browser doesn't clear it to free space.
@@ -42,7 +46,13 @@ See also: [Design overview](../../overview.md)
 
 The main screen pieces are:
 
-- **Toolbar:** the page's header, above every view. It has Today, back and forward arrows, a label for what's shown (the month, the week's range or the single day) as the page's main heading, and tabs for Month, Week and Day, with the current one highlighted. Each is a link to the new address, so it can open in a new tab. The tabs keep the shown date.
+- **Toolbar:** the page's header, above every view. It has:
+  - Today
+  - back and forward arrows
+  - a label for what's shown (the month, the week's range or the single day) as the page's main heading
+  - tabs for Month, Week and Day, with the current one highlighted
+
+  Each is a link to the new address, so it can open in a new tab. The tabs keep the shown date.
 - **NoticeBanner:** a full-width banner at the top of the page, above the toolbar, for app notices such as import's bad-file error. Any screen piece can raise a notice, and screen readers announce it as an alert. It stays until it is closed with its × button or replaced by the next notice, and only one shows at a time.
 - **MonthView:** a 6-week grid, with weeks starting on Monday. Each cell shows as many event titles as fit its height, then "+N more". A holiday looks different from the other events.
   - Clicking the day number or "+N more" opens that day in the day view. Clicking empty space in a cell adds an event on that day.

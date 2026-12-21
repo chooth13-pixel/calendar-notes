@@ -38,7 +38,13 @@ See also: [Design overview](../overview.md)
 
 ### CI (checking and building)
 
-- **Pipelines:** `calendar-notes-web`, `calendar-notes-gitops`, `calendar-notes-platform` and `calendar-notes-infra` each have their own pipeline, shaped by the repo's job. `calendar-notes-gitops` also owns the only integration run and the release sets, so that is where the pipelines meet.
+- **Pipelines:** each of these repos has its own pipeline, shaped by the repo's job:
+  - `calendar-notes-web`
+  - `calendar-notes-gitops`
+  - `calendar-notes-platform`
+  - `calendar-notes-infra`
+
+  `calendar-notes-gitops` also owns the only integration run and the release sets, so that is where the pipelines meet.
 - **Where they run:** every pipeline runs on the local machine; none runs on a hosted service. They still fetch from the internet, such as libraries, base images and the scanners' lists of known problems. The sync agent reads the promoted desired state from `calendar-notes-gitops` on GitHub (see "CD" below).
 - **Starting:** in every repo, a change that reaches a test branch starts the whole pipeline on its own.
   - In `calendar-notes-web`, `calendar-notes-infra` and `calendar-notes-platform`, finished work is put on a test branch by hand.

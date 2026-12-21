@@ -6,7 +6,12 @@ How to see what the running system is doing.
 
 ## At a glance
 
-- `calendar-notes-platform` installs the observability stack with Helmfile: Prometheus for metrics, Loki with Fluent Bit for logs, Trivy Operator for image scanning, and Grafana for the dashboards, reachable only from the local machine.
+- `calendar-notes-platform` installs the observability stack with Helmfile:
+
+  - Prometheus for metrics
+  - Loki with Fluent Bit for logs
+  - Trivy Operator for image scanning
+  - Grafana for the dashboards, reachable only from the local machine
 - The web server writes each request as a structured event, which the dashboards can search by field.
 - The dashboards are checked by hand; nothing sends alerts.
 
@@ -33,10 +38,26 @@ See also: [Design overview](../../overview.md)
 | Web app in the browser | The browser's own developer tools. Nothing is sent out of the browser.                                                                                                                                              |
 | Running images         | The image scanner's findings for each image, in the observability stack. The details of each finding are in the scanner's own reports in the cluster.                                                               |
 
-- **Observability stack:** a metrics collector, a log store, an image scanner and dashboards run in the cluster, beside the web app. The collector gathers numbers over time, the log store keeps what every part in the cluster writes, and the dashboards show both.
-- **What it measures:** the web server (requests, errors and response time), the sync agent (sync results and how long they take), the cluster's basic health (memory use and restarts) and known security problems in the running images.
+- **Observability stack:** these run in the cluster, beside the web app:
+  - a metrics collector
+  - a log store
+  - an image scanner
+  - dashboards
+
+  The collector gathers numbers over time, the log store keeps what every part in the cluster writes, and the dashboards show both.
+- **What it measures:**
+  - the web server: requests, errors and response time
+  - the sync agent: sync results and how long they take
+  - the cluster's basic health: memory use and restarts
+  - known security problems in the running images
 - **Structured events:** the web server records each request as one structured event, with named fields such as its time, path, status and how long it took, instead of a line of free text. It writes each event to its own output, so the log store collects it like any other container's output, and a log reader beside the web server counts the events into its numbers. When the event format changes, the log reader first accepts both the old and the new format, then the web server switches, and the old format is dropped afterwards. That way every release set works, whichever web version it holds. On the dashboards, events can be searched and grouped by any field, so a number that looks wrong can be traced back to the requests behind it.
-- **Log store:** it keeps the output of every container in the cluster: the web server's request events, the observability stack, the sync agent and the cluster's own parts. Each entry is tagged with where it came from, and keeps the format its program wrote it in. Old entries are removed after a set time, and the store has a size cap, so its disk never fills up. Like the numbers, the entries are lost when the cluster is rebuilt. The pipelines' output is not sent there: it stays with each run (see "Pipelines" above).
+- **Log store:** it keeps the output of every container in the cluster:
+  - the web server's request events
+  - the observability stack
+  - the sync agent
+  - the cluster's own parts
+
+  Each entry is tagged with where it came from, and keeps the format its program wrote it in. Old entries are removed after a set time, and the store has a size cap, so its disk never fills up. Like the numbers, the entries are lost when the cluster is rebuilt. The pipelines' output is not sent there: it stays with each run (see "Pipelines" above).
 - **Image scanner:** it keeps checking every image running in the cluster, the sync agent's included, for known security problems, and reports its findings for each image as numbers to the collector. It catches problems found after an image passed the pipeline scan, and records the minor findings that the pipeline scans leave out (see [CI/CD workflow](../../workflows/01-ci-cd.md)). Its findings stop nothing: they are read on the dashboards by hand.
 - **What it can't see:** the web app runs in the browser and works with no network, so the observability stack sees the page being served, not what happens after it loads.
 - **Delivery:** the observability stack lives in its own repo, `calendar-notes-platform`, apart from the app. Its own pipeline checks each change and, when the checks pass, installs it in the real stack itself, with the cluster's admin login. Only then does its main move forward. There is no promotion, no live tag and no platform version: main always matches what is installed. The sync agent doesn't apply it. It is never part of an app release set, and a fault in it is fixed forward. A new or rebuilt cluster gets it back only from a platform run. See [CI/CD workflow](../../workflows/01-ci-cd.md).

@@ -6,7 +6,11 @@ The infrastructure the web app runs on, built as code in `calendar-notes-infra`.
 
 ## At a glance
 
-- Terraform in `calendar-notes-infra` builds the kind cluster, links the local image registry, installs Flux and sets what it follows, and makes the pipelines' login to the test stack.
+- Terraform in `calendar-notes-infra`:
+  - builds the kind cluster
+  - links the local image registry
+  - installs Flux and sets what it follows
+  - makes the pipelines' login to the test stack
 - Its pipeline shows the plan for each change; the apply is done by hand.
 - Terraform's state, with the pipelines' key it holds, stays on the local machine.
 

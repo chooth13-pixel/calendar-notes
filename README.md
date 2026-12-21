@@ -4,7 +4,11 @@ Calendar Notes is a date-only calendar web app: each event is a note on a day, w
 
 ## Highlights
 
-- **Four repos, one job each:** the app, the cluster's desired state, the cluster itself, and the shared services in it.
+- **Four repos, one job each:**
+  - the app
+  - the cluster's desired state
+  - the cluster itself
+  - the shared services in it
 - **Every change through a test branch:** `main` moves forward only when its pipeline passes, and each app version is tested end to end in a throwaway test stack before it can go live.
 - **Going live is a deliberate step:** promoting a release set moves a signed tag on GitHub, and the sync agent in the cluster accepts nothing without that signature.
 - **The whole stack on one machine:** a Kubernetes cluster set up as Terraform code, https through a proxy, and metrics, logs, dashboards and image scans.

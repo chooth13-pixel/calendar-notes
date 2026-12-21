@@ -6,7 +6,11 @@ What gets set up before any feature work. This is step 2 of phase 1's build orde
 
 ## At a glance
 
-- The walking skeleton was built first, and every part of it grew into today's setup: the cluster (now built with Terraform), the pipelines, the test stack and the promotion path.
+- The walking skeleton was built first, and every part of it grew into today's setup:
+  - the cluster (now built with Terraform)
+  - the pipelines
+  - the test stack
+  - the promotion path
 - A first trivial change went all the way through to a promoted release and a rollback before any real feature was built.
 
 ## Contents
