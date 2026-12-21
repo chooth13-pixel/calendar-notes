@@ -79,7 +79,7 @@ See [Versioning](../../workflows/02-versioning.md)
 
 ### Repos
 
-Phase 1 has four code repos and a docs repo, `calendar-notes-docs`, which holds only docs. What each repo does is listed in [Repo reference: The repos](../../../../reference/repos.md#the-repos).
+Phase 1 has four code repos and a docs repo, `calendar-notes`, which holds only docs. What each repo does is listed in [Repo reference: The repos](../../../../reference/repos.md#the-repos).
 
 **Dependencies.** How the repos depend on each other, layered by what runs on what, is shown in [How the repos fit together: How they depend on each other](../../../architecture.md#how-they-depend-on-each-other).
 

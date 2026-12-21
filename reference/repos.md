@@ -15,7 +15,7 @@ Calendar Notes is built across five repos: four code repos, each with one job, a
 | [`calendar-notes-gitops`](https://github.com/chooth13-pixel/calendar-notes-gitops)     | How the app runs: the cluster's desired state, with the exact web version to run. Its pipeline tests each new version together with everything else in a throwaway test stack, and records what passed as a release set. |
 | [`calendar-notes-infra`](https://github.com/chooth13-pixel/calendar-notes-infra)       | What the app runs on, as Terraform code: a local Kubernetes cluster (kind), the link to the local image registry, and the sync agent (Flux) that keeps the cluster in step with `calendar-notes-gitops`.                 |
 | [`calendar-notes-platform`](https://github.com/chooth13-pixel/calendar-notes-platform) | Shared services in the cluster for everything, not for one app: the https proxy (Traefik) and the observability stack (metrics, logs, dashboards and an image scanner), installed by its own pipeline with Helmfile.     |
-| `calendar-notes-docs`                                                                  | This repo: how the project fits together, what was learned, and how it was built with an AI coding assistant.                                                                                                            |
+| `calendar-notes`                                                                       | This repo: how the project fits together, what was learned, and how it was built with an AI coding assistant.                                                                                                            |
 
 ## Who owns what
 

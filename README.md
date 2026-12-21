@@ -1,6 +1,6 @@
 # Calendar Notes
 
-Calendar Notes is a calendar web app that keeps its events in the browser and works offline. It is small on purpose: the point of the project is how it is built, tested and shipped, from four code repos through pipelines, a test stack and a GitOps sync agent, the way a production system would be.
+Calendar Notes is a date-only calendar web app: each event is a note on a day, with no times. It keeps its events in the browser and works offline. It is small on purpose: the point of the project is how it is built, tested and shipped, from four code repos through pipelines, a test stack and a GitOps sync agent, the way a production system would be.
 
 ## Highlights
 

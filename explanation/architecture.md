@@ -1,6 +1,6 @@
 # How the repos fit together
 
-Calendar Notes is a calendar web app that keeps its events in the browser and works offline. It is built across five repos: four code repos, each with one job, and this docs repo. This page explains how they fit together as built. What each repo does and owns is listed in [Repo reference](../reference/repos.md), and each repo's own setup and workings are in its README.
+Calendar Notes is a date-only calendar web app: each event is a note on a day, with no times. It keeps its events in the browser and works offline. It is built across five repos: four code repos, each with one job, and this docs repo. This page explains how they fit together as built. What each repo does and owns is listed in [Repo reference](../reference/repos.md), and each repo's own setup and workings are in its README.
 
 ## Contents
 - [How they depend on each other](#how-they-depend-on-each-other)
