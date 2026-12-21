@@ -66,6 +66,7 @@ Steps to reach one goal.
 Facts to look up.
 
 - [Repo reference](reference/repos.md): what each repo does, who owns what, and what runs in the cluster.
+- [AI setup](reference/ai-setup/): the rules file, skills and workers the AI assistant used to build the project.
 
 ### Explanation
 

@@ -75,6 +75,8 @@ A project rules file, loaded at the start of every session, tells the assistant 
 
 The rules grew from real corrections: when the assistant did something I didn't want, the fix often became a rule, so it didn't happen again.
 
+The rules file is published as [`CLAUDE.md`](../reference/ai-setup/CLAUDE.md).
+
 ### Skills for repeated jobs
 
 A skill is a saved set of steps for a job that comes up again and again, run by name. A few of them:
@@ -87,6 +89,10 @@ A skill is a saved set of steps for a job that comes up again and again, run by 
 
 Each one replaced a job I had been describing to the assistant from scratch, with steps that come out the same every time.
 
+The skills are published too: [checkpoint](../reference/ai-setup/skills/checkpoint/SKILL.md), [brief-status](../reference/ai-setup/skills/brief-status/SKILL.md), [next-task](../reference/ai-setup/skills/next-task/SKILL.md), [rename-term](../reference/ai-setup/skills/rename-term/SKILL.md), [show-changes](../reference/ai-setup/skills/show-changes/SKILL.md) and [sync-rule](../reference/ai-setup/skills/sync-rule/SKILL.md).
+
 ### Cheaper models for bulky work
 
 Some work is large but needs no judgment: a find-and-replace across many files, a rename, or a reference check. The assistant hands that to a smaller, cheaper model with a complete written spec, then checks the result before reporting back. Work that needs judgment, such as reviewing against the rules, design decisions or anything that depends on the conversation so far, stays with the main assistant.
+
+The two workers are published too: [haiku-worker](../reference/ai-setup/agents/haiku-worker.md) for mechanical work and [sonnet-worker](../reference/ai-setup/agents/sonnet-worker.md) for multi-file edits.
