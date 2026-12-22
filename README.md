@@ -92,22 +92,6 @@ The why behind how it is built.
   - [CI/CD workflow](explanation/design/workflows/01-ci-cd.md)
   - [Versioning](explanation/design/workflows/02-versioning.md)
 - [Decision records](explanation/decisions/README.md): one record per big decision, with the options weighed and what it costs, and how to add a new one.
-  - [0001 Browser storage, no server](explanation/decisions/0001-browser-storage.md)
-  - [0002 Events on calendar days, not moments in time](explanation/decisions/0002-calendar-days.md)
-  - [0003 Compatible event schema changes](explanation/decisions/0003-compatible-schema-changes.md)
-  - [0004 Cluster setup as Terraform code, in its own repo](explanation/decisions/0004-terraform-cluster-setup.md)
-  - [0005 Apps pinned by version and fingerprint](explanation/decisions/0005-version-and-fingerprint.md)
-  - [0006 https through a proxy in the cluster, with Gateway API](explanation/decisions/0006-https-through-a-proxy.md)
-  - [0007 Self-signed certificate trusted by hand](explanation/decisions/0007-self-signed-certificate.md)
-  - [0008 Test stack in the same cluster](explanation/decisions/0008-test-stack-same-cluster.md)
-  - [0009 Observability stack in the cluster, with its own repo and pipeline](explanation/decisions/0009-observability-stack.md)
-  - [0010 Pipelines on the local machine](explanation/decisions/0010-local-pipelines.md)
-  - [0011 Every change through a test branch](explanation/decisions/0011-test-branches.md)
-  - [0012 One integration run in the GitOps repo](explanation/decisions/0012-one-integration-run.md)
-  - [0013 Live state on GitHub behind a signed tag](explanation/decisions/0013-signed-tag-on-github.md)
-  - [0014 Manual promotion](explanation/decisions/0014-manual-promotion.md)
-  - [0015 Semver with automatic patch bumps](explanation/decisions/0015-semver-automatic-patch.md)
-  - [0016 One-way major releases](explanation/decisions/0016-one-way-major-releases.md)
 
 ## License
 

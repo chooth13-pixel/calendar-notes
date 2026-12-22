@@ -61,21 +61,21 @@ Keep the rules in this file general, and don't write exceptions into them. For e
 
 The repos will be published, so keep READMEs, code comments and other repo docs generic. Leave out anything personal, private or specific to my setup. Where a doc needs one of those values, such as a path in a command, use a placeholder like `<tools-dir>`. Record the real details in the Notes section of the matching task file. The docs folder is published as its own docs repo, so this rule covers it too, and repo READMEs may link to that repo. A cleaned copy of the design docs is published in the docs repo at the end of each phase, so this rule covers the design docs too.
 
-Write each README for a first-time reader: describe the setup as it is now, from a fresh start. Steps for moving an older setup to the current one go in a short side note, not in the main steps.
+Write each README for a first-time reader: describe the setup as it is now, from a fresh start, with no steps for moving an older setup.
 
-A code repo's README is the code's signpost, not a description of it: it says what the repo is for, how to set it up, run and check it, and where each part lives, and it points to the files, their doc comments and the generated references for the details. Leave out passages that walk through what the code does.
+A code repo's README is the code's signpost, not a description of it: it says what the repo is for, how to set it up, run and check it, and where each part lives, and it points to the files and the generated references for the details. Leave out passages that walk through what the code does.
 
 ## Code comments
 
-Don't add fact or reason comments to code unless I ask.
+Don't add a comment to code unless it is one of the kinds below.
 
-Code should describe itself: names and types say what the code does, and comments only say why, giving a reason the code can't show. Each such comment starts with "Reason: ". A function or script still gets its documentation for callers: what it does and how to call it, such as its "Use it as" line. Leave out other comments that repeat the code.
+Code should describe itself: names and types say what the code does, and comments only say why, giving a reason the code can't show. Each such comment starts with "Reason: ". Each kept Reason comment is a guard: one sentence above code that looks wrong, odd or removable, where changing it would break something the code alone doesn't show. A script a developer runs by hand opens with its "Use it as" lines; a function gets no doc comment, so its name says what it does. Doc comments go only on code other developers call, such as the web app's data, dates and hooks modules. Leave out every other comment.
 
 Keep docs, comments and test names consistent with the code. When a change touches code, update in the same task every README, doc, comment and test name that describes it, including the same fact in the other repos and in the design docs.
 
 Before adding a fact to a README, doc, comment or the design docs, search for where it's already written. If it is, point to that place instead of writing it again, or move it to the one place that should own it.
 
-Write each paragraph of a code comment as one line, however long. Never wrap it across lines. A separate point, such as a function's "Use it as" line, goes on its own line.
+Write each paragraph of a code comment as one line, however long. Never wrap it across lines. A separate point, such as a script's second "Use it as" line, goes on its own line.
 
 ## Lists
 
