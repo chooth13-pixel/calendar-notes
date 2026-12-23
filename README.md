@@ -2,6 +2,8 @@
 
 Calendar Notes is a date-only calendar web app: each event is a note on a day, with no times. It keeps its events in the browser and works offline. It is small on purpose: the point of the project is how it is built, tested and shipped, from four code repos through pipelines, a test stack and a GitOps sync agent, the way a production system would be.
 
+Try the [demo on GitHub Pages](https://chooth13-pixel.github.io/calendar-notes-web/): the app with sample events, kept in your browser, with no cluster behind it.
+
 ## Highlights
 
 - **Four repos, one job each:**
@@ -46,7 +48,7 @@ Each step, and what happens when one fails, is in [How the repos fit together](e
 
 **Observability:** ![Prometheus](https://img.shields.io/badge/Prometheus-555?logo=prometheus&logoColor=white) ![Grafana](https://img.shields.io/badge/Grafana-555?logo=grafana&logoColor=white) ![Loki](https://img.shields.io/badge/Loki-555) ![Fluent Bit](https://img.shields.io/badge/Fluent_Bit-555?logo=fluentbit&logoColor=white) ![Trivy](https://img.shields.io/badge/Trivy-555?logo=trivy&logoColor=white)
 
-**Tooling:** ![Docker](https://img.shields.io/badge/Docker-555?logo=docker&logoColor=white) ![Git](https://img.shields.io/badge/Git-555?logo=git&logoColor=white) ![GitHub](https://img.shields.io/badge/GitHub-555?logo=github&logoColor=white) ![git-cliff](https://img.shields.io/badge/git--cliff-555) ![terraform-docs](https://img.shields.io/badge/terraform--docs-555) ![yq](https://img.shields.io/badge/yq-555)
+**Tooling:** ![Docker](https://img.shields.io/badge/Docker-555?logo=docker&logoColor=white) ![Git](https://img.shields.io/badge/Git-555?logo=git&logoColor=white) ![GitHub](https://img.shields.io/badge/GitHub-555?logo=github&logoColor=white) ![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-555?logo=githubpages&logoColor=white) ![git-cliff](https://img.shields.io/badge/git--cliff-555) ![terraform-docs](https://img.shields.io/badge/terraform--docs-555) ![yq](https://img.shields.io/badge/yq-555)
 
 **Checks:** ![ShellCheck](https://img.shields.io/badge/ShellCheck-555) ![shfmt](https://img.shields.io/badge/shfmt-555) ![bats](https://img.shields.io/badge/bats-555) ![Gitleaks](https://img.shields.io/badge/Gitleaks-555) ![Lighthouse CI](https://img.shields.io/badge/Lighthouse_CI-555?logo=lighthouse&logoColor=white) ![k6](https://img.shields.io/badge/k6-555?logo=k6&logoColor=white) ![OpenVEX](https://img.shields.io/badge/OpenVEX-555)
 
