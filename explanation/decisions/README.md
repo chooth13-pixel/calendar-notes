@@ -20,6 +20,7 @@ Each record here holds one big, hard-to-reverse decision: the problem it answers
 - [0014 Manual promotion](0014-manual-promotion.md)
 - [0015 Semver with automatic patch bumps](0015-semver-automatic-patch.md)
 - [0016 One-way major releases](0016-one-way-major-releases.md)
+- [0017 Scripts in Go, one at a time, with shared code in its own repo](0017-scripts-in-go.md)
 
 ## Adding a record
 

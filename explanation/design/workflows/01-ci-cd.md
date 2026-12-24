@@ -149,6 +149,7 @@ Each links to its decision record, which gives the reasons and what it costs.
 - **Promoted desired state on GitHub behind a signed tag vs a package in the local image registry:** GitHub, behind a signed tag. See [0013 Live state on GitHub behind a signed tag](../../decisions/0013-signed-tag-on-github.md).
 - **Manual promotion vs auto-deploy when everything passes:** Manual promotion. See [0014 Manual promotion](../../decisions/0014-manual-promotion.md).
 - **One integration run in `calendar-notes-gitops` vs one per repo:** One run in `calendar-notes-gitops`. See [0012 One integration run in the GitOps repo](../../decisions/0012-one-integration-run.md).
+- **Every script to Go now vs one at a time:** One at a time, with the shared code in its own repo. See [0017 Scripts in Go, one at a time, with shared code in its own repo](../../decisions/0017-scripts-in-go.md).
 
 ### Minor trade-offs
 
