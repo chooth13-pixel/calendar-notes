@@ -1,6 +1,6 @@
 # Repo reference
 
-Calendar Notes is built across five repos: four code repos, each with one job, and this docs repo. This page lists what each repo does, who owns each part, and what runs in the cluster. Why they are split this way is in [How the repos fit together](../explanation/architecture.md), and each repo's own setup and workings are in its README.
+Calendar Notes is built across seven repos: six code repos, each with one job, and this docs repo. This page lists what each repo does, who owns each part, and what runs in the cluster. Why they are split this way is in [How the repos fit together](../explanation/architecture.md), and each repo's own setup and workings are in its README.
 
 ## Contents
 - [The repos](#the-repos)
@@ -15,6 +15,8 @@ Calendar Notes is built across five repos: four code repos, each with one job, a
 | [`calendar-notes-gitops`](https://github.com/chooth13-pixel/calendar-notes-gitops)     | How the app runs: the cluster's desired state, with the exact web version to run. Its pipeline tests each new version together with everything else in a throwaway test stack, and records what passed as a release set. |
 | [`calendar-notes-infra`](https://github.com/chooth13-pixel/calendar-notes-infra)       | What the app runs on, as Terraform code: a local Kubernetes cluster (kind), the link to the local image registry, and the sync agent (Flux) that keeps the cluster in step with `calendar-notes-gitops`.                 |
 | [`calendar-notes-platform`](https://github.com/chooth13-pixel/calendar-notes-platform) | Shared services in the cluster for everything, not for one app: the https proxy (Traefik) and the observability stack (metrics, logs, dashboards and an image scanner), installed by its own pipeline with Helmfile.     |
+| [`calendar-notes-db`](https://github.com/chooth13-pixel/calendar-notes-db)             | The database schema: its tables in Drizzle, the migrations that change them, and the migrate image that applies them. Its pipeline checks the migrations on a throwaway PostgreSQL database.                             |
+| [`calendar-notes-ci`](https://github.com/chooth13-pixel/calendar-notes-ci)             | The Go code the other repos share in their pipelines: running tools, the shared checks and the release steps. The other repos use it at a pinned version.                                                                |
 | `calendar-notes`                                                                       | This repo: how the project fits together, what was learned, and how it was built with an AI coding assistant.                                                                                                            |
 
 ## Who owns what
